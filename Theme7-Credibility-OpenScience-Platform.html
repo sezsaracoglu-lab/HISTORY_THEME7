@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theme 7 · Credibility &amp; Open Science — Visual Study Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5f0e4; --bg2:#efe8d8; --panel:#fffdf8; --panel2:#faf4e6;
+    --ink:#3b332a; --soft:#6f6655; --faint:#7d735d;
+    --gold:#b0863a; --gold2:#9c7a2f; --gold-soft:rgba(176,134,58,.13); --gold-line:rgba(176,134,58,.30);
+    --green:#4f9e6f; --green-bg:rgba(79,158,111,.16);
+    --red:#cf6a55; --red-bg:rgba(207,106,85,.16);
+    --blue:#5a87b8;
+    --serif:"Cormorant Garamond",Georgia,serif;
+    --sans:"DM Sans",system-ui,-apple-system,sans-serif;
+    --shadow:0 10px 30px rgba(120,95,45,.16);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;display:flex;min-height:100vh;
+    background:radial-gradient(1000px 520px at 88% -6%, #efe7f6 0%, transparent 55%),radial-gradient(900px 480px at -6% 18%, #e4f1ea 0%, transparent 50%),radial-gradient(820px 520px at 50% 112%, #f8ece0 0%, transparent 55%),var(--bg);}
+
+  .sidebar{width:248px;flex:0 0 248px;background:linear-gradient(180deg,#fbf6ea,#f1ead9);
+    border-right:1px solid var(--gold-line);padding:30px 22px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;}
+  .brand .eyebrow{letter-spacing:.34em;font-size:10.5px;color:var(--gold);text-transform:uppercase;font-weight:600;}
+  .brand h1{font-family:var(--serif);font-size:30px;line-height:1.05;margin:8px 0 2px;color:var(--ink);font-weight:700;}
+  .brand h1 em{font-style:italic;color:var(--gold);display:block;font-size:25px;}
+  .brand p{font-size:12px;color:var(--faint);margin:10px 0 0;}
+  .modes{margin-top:34px;display:flex;flex-direction:column;gap:7px;}
+  .modes .label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:6px;}
+  .navbtn{display:flex;align-items:center;gap:12px;background:none;border:1px solid transparent;color:var(--soft);
+    font-family:inherit;font-size:14px;font-weight:500;text-align:left;padding:11px 13px;border-radius:11px;cursor:pointer;transition:.18s;}
+  .navbtn .ic{width:20px;text-align:center;opacity:.85;}
+  .navbtn:hover{background:var(--gold-soft);color:var(--ink);}
+  .navbtn.active{background:linear-gradient(90deg,rgba(176,134,58,.22),rgba(176,134,58,.06));border-color:var(--gold-line);color:var(--gold2);}
+  .side-foot{margin-top:auto;font-size:11px;color:var(--faint);border-top:1px solid var(--gold-line);padding-top:14px;}
+  .side-foot b{color:var(--soft);}
+
+  .main{flex:1;min-width:0;padding:34px 40px 60px;max-width:1180px;}
+  .panel{display:none;animation:fade .35s ease;}
+  .panel.show{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  .phead{margin-bottom:22px;}
+  .phead .eyebrow{letter-spacing:.3em;font-size:11px;color:var(--gold);text-transform:uppercase;font-weight:600;}
+  .phead h2{font-family:var(--serif);font-size:40px;margin:6px 0 2px;font-weight:700;}
+  .phead p{color:var(--soft);font-size:15px;margin:4px 0 0;max-width:700px;}
+
+  .ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:16px;}
+  .ov-card{background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--gold-line);border-radius:16px;
+    padding:18px;cursor:pointer;transition:.2s;position:relative;overflow:hidden;min-height:128px;display:flex;flex-direction:column;}
+  .ov-card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:var(--shadow);}
+  .ov-card .no{font-family:var(--serif);font-size:34px;color:var(--gold);line-height:1;opacity:.9;}
+  .ov-card .tp{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:8px 0 4px;}
+  .ov-card h3{font-family:var(--serif);font-size:21px;margin:0;font-weight:600;color:var(--ink);line-height:1.12;}
+  .ov-card .go{margin-top:auto;font-size:11px;color:var(--gold);font-weight:600;letter-spacing:.04em;padding-top:10px;}
+  .ov-section-title{font-family:var(--serif);font-size:15px;color:var(--gold);letter-spacing:.04em;margin:26px 0 4px;text-transform:uppercase;font-weight:600;}
+
+  .lesson-nav{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+  .lesson-nav .arrow{flex:0 0 auto;width:44px;height:44px;border-radius:12px;background:var(--panel);border:1px solid var(--gold-line);
+    color:var(--gold);font-size:20px;cursor:pointer;transition:.18s;}
+  .lesson-nav .arrow:hover{background:var(--gold-soft);border-color:var(--gold);}
+  .lesson-nav .selwrap{flex:1;position:relative;}
+  .lesson-nav select{width:100%;appearance:none;background:var(--panel);border:1px solid var(--gold-line);color:var(--ink);
+    font-family:var(--serif);font-size:19px;font-weight:600;padding:11px 40px 11px 18px;border-radius:12px;cursor:pointer;}
+  .lesson-nav .selwrap::after{content:"\25BE";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--gold);pointer-events:none;}
+  .lesson-nav .counter{flex:0 0 auto;font-size:13px;color:var(--faint);white-space:nowrap;letter-spacing:.04em;}
+
+  .lesson-kicker{letter-spacing:.24em;font-size:11px;color:var(--gold);text-transform:uppercase;font-weight:600;}
+  .lesson-title{font-family:var(--serif);font-size:34px;font-weight:700;margin:6px 0 18px;line-height:1.08;}
+  .lesson-title em{font-style:italic;color:var(--gold);}
+  .lesson-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:26px;align-items:start;}
+  .diagram{background:radial-gradient(120% 120% at 30% 10%,#fffdf8,#f3ecdc);border:1px solid var(--gold-line);
+    border-radius:18px;padding:18px;min-height:430px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);}
+  .diagram svg{width:100%;height:auto;display:block;}
+  .keypoints .kp-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:12px;}
+  .keypoints ol{list-style:none;counter-reset:k;margin:0;padding:0;display:flex;flex-direction:column;gap:13px;}
+  .keypoints li{counter-increment:k;position:relative;padding-left:40px;font-size:14px;color:var(--soft);}
+  .keypoints li::before{content:counter(k);position:absolute;left:0;top:-2px;width:26px;height:26px;border-radius:7px;
+    background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--gold);font-family:var(--serif);font-weight:700;
+    font-size:14px;display:grid;place-items:center;}
+  .keypoints li b{color:var(--ink);}
+  .hook{margin-top:20px;background:linear-gradient(135deg,rgba(176,134,58,.16),rgba(176,134,58,.04));
+    border:1px solid var(--gold-line);border-left:4px solid var(--gold);border-radius:12px;padding:14px 16px;}
+  .hook .h-label{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:5px;}
+  .hook p{margin:0;font-size:14px;color:var(--ink);font-style:italic;font-family:var(--serif);font-weight:500;line-height:1.4;}
+  .hook p .big{font-size:16px;}
+
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+  .chip{background:var(--panel);border:1px solid var(--gold-line);color:var(--soft);font-family:inherit;font-size:12.5px;font-weight:500;
+    padding:7px 14px;border-radius:999px;cursor:pointer;transition:.16s;}
+  .chip:hover{color:var(--ink);}
+  .chip.active{background:var(--gold);color:#fffdf8;border-color:var(--gold);font-weight:700;}
+  .fc-tools{display:flex;gap:10px;align-items:center;margin-bottom:16px;}
+  .fc-tools button{background:var(--panel);border:1px solid var(--gold-line);color:var(--gold);font-family:inherit;font-size:13px;font-weight:600;
+    padding:8px 15px;border-radius:10px;cursor:pointer;transition:.16s;}
+  .fc-tools button:hover{background:var(--gold-soft);}
+  .fc-tools .count{margin-left:auto;font-size:13px;color:var(--faint);}
+  .flash{perspective:1600px;max-width:680px;margin:0 auto;height:330px;cursor:pointer;}
+  .flash-inner{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;}
+  .flash.flip .flash-inner{transform:rotateY(180deg);}
+  .flash-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;border:1px solid var(--gold-line);
+    background:radial-gradient(120% 120% at 30% 10%,var(--panel),var(--bg2));display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:38px;box-shadow:var(--shadow);}
+  .flash-face .tp{position:absolute;top:16px;left:20px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;}
+  .flash-face .side{position:absolute;top:16px;right:20px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);}
+  .flash-front .q{font-family:var(--serif);font-size:27px;font-weight:600;color:var(--ink);line-height:1.2;}
+  .flash-front .tap{position:absolute;bottom:18px;font-size:11px;color:var(--gold);letter-spacing:.06em;}
+  .flash-back{transform:rotateY(180deg);background:radial-gradient(120% 120% at 30% 10%,#faf4e6,#f1ead9);}
+  .flash-back .a{font-size:16px;color:var(--ink);line-height:1.5;}
+  .flash-back .a b{color:var(--gold2);}
+  .fc-move{display:flex;justify-content:center;gap:14px;margin-top:18px;}
+  .fc-move button{background:var(--panel);border:1px solid var(--gold-line);color:var(--gold);font-family:inherit;font-size:14px;
+    font-weight:600;padding:9px 22px;border-radius:10px;cursor:pointer;transition:.16s;}
+  .fc-move button:hover{background:var(--gold-soft);}
+
+  .mcq-score{position:sticky;top:0;background:rgba(245,240,228,.92);backdrop-filter:blur(8px);padding:12px 0;margin-bottom:10px;z-index:5;
+    display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--gold-line);}
+  .mcq-score .pill{font-size:13px;font-weight:600;background:var(--panel);border:1px solid var(--gold-line);border-radius:999px;padding:6px 15px;}
+  .mcq-score .pill b{color:var(--green);} .mcq-score .pill .x{color:var(--red);}
+  .mcq-score .bar{flex:1;max-width:300px;min-width:140px;height:8px;background:#e9dfca;border-radius:5px;overflow:hidden;}
+  .mcq-score .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s;}
+  .mcq{background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--gold-line);border-radius:15px;padding:18px 20px;margin-bottom:15px;}
+  .mcq .qh{display:flex;gap:11px;margin-bottom:12px;}
+  .mcq .qn{flex:0 0 auto;font-family:var(--serif);font-weight:700;color:var(--gold);font-size:17px;}
+  .mcq .qt{font-size:15px;font-weight:500;padding-top:1px;}
+  .mcq .opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:var(--bg2);border:1px solid var(--gold-line);
+    color:var(--ink);font-family:inherit;font-size:13.7px;padding:11px 14px;border-radius:11px;cursor:pointer;margin-bottom:8px;transition:.14s;}
+  .mcq .opt:hover:not(.locked){border-color:var(--gold);background:var(--gold-soft);}
+  .mcq .opt .lt{font-weight:700;color:var(--faint);}
+  .mcq .opt.locked{cursor:default;}
+  .mcq .opt.correct{background:var(--green-bg);border-color:var(--green);color:#1f6b46;}
+  .mcq .opt.correct .lt{color:var(--green);}
+  .mcq .opt.wrong{background:var(--red-bg);border-color:var(--red);color:#9c352e;}
+  .mcq .opt.wrong .lt{color:var(--red);}
+  .mcq .opt.dim{opacity:.5;}
+  .mcq .opt .mk{margin-left:auto;font-weight:700;}
+  .mcq .expl{display:none;margin-top:10px;font-size:13px;border-radius:11px;padding:11px 14px;}
+  .mcq .expl.show{display:block;}
+  .mcq .expl.r{background:var(--green-bg);border:1px solid rgba(79,158,111,.45);color:#1f6b46;}
+  .mcq .expl.w{background:var(--red-bg);border:1px solid rgba(207,106,85,.45);color:#9c352e;}
+  .mcq .expl .v{font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.05em;margin-right:6px;}
+
+  @media(max-width:900px){
+    body{flex-direction:column;}
+    .sidebar{width:100%;flex:none;height:auto;position:relative;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;padding:16px 20px;}
+    .brand{flex:1 1 100%;} .modes{margin-top:0;flex-direction:row;flex-wrap:wrap;} .modes .label{display:none;} .side-foot{display:none;}
+    .main{padding:24px 20px 50px;}
+    .lesson-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">
+    <div class="eyebrow">Erasmus · IBP</div>
+    <h1>Theme 7<em>Credibility &amp; Open&nbsp;Science</em></h1>
+    <p>A fully visual, professor-style study platform. Built from your Wagenmakers, Ioannidis &amp; Wicherts readings.</p>
+  </div>
+  <nav class="modes">
+    <div class="label">Study Modes</div>
+    <button class="navbtn active" data-panel="overview"><span class="ic">▦</span> Overview</button>
+    <button class="navbtn" data-panel="lessons"><span class="ic">▤</span> Lessons</button>
+    <button class="navbtn" data-panel="flashcards"><span class="ic">▢</span> Flashcards</button>
+    <button class="navbtn" data-panel="mcq"><span class="ic">◑</span> MCQ</button>
+  </nav>
+  <div class="side-foot"><b>14</b> visual lessons · <b>36</b> flashcards · <b>18</b> exam MCQs<br>One lesson per checklist item.</div>
+</aside>
+
+<main class="main">
+  <section class="panel show" id="panel-overview">
+    <div class="phead">
+      <div class="eyebrow">Theme 7 · Study Checklist</div>
+      <h2>Overview</h2>
+      <p>The credibility crisis and how to fix it — every checklist concept built as a whiteboard diagram. Click any lesson to open it.</p>
+    </div>
+    <div id="overviewGrid"></div>
+  </section>
+
+  <section class="panel" id="panel-lessons">
+    <div class="lesson-nav">
+      <button class="arrow" id="prevLesson" aria-label="Previous">‹</button>
+      <div class="selwrap"><select id="lessonSelect"></select></div>
+      <button class="arrow" id="nextLesson" aria-label="Next">›</button>
+      <div class="counter" id="lessonCounter"></div>
+    </div>
+    <div class="lesson-kicker" id="lessonKicker"></div>
+    <div class="lesson-title" id="lessonTitle"></div>
+    <div class="lesson-grid">
+      <div class="diagram" id="lessonDiagram"></div>
+      <div>
+        <div class="keypoints"><div class="kp-label">Key Points</div><ol id="lessonPoints"></ol></div>
+        <div class="hook"><div class="h-label">🧠 Memory Hook</div><p id="lessonHook"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-flashcards">
+    <div class="phead"><div class="eyebrow">Active Recall</div><h2>Flashcards</h2>
+      <p>Filter by topic, then flip through the deck. Shuffle to test yourself in random order.</p></div>
+    <div class="filters" id="fcFilters"></div>
+    <div class="fc-tools">
+      <button id="fcShuffle">⤮ Shuffle</button>
+      <button id="fcReset">↺ Reset</button>
+      <span class="count" id="fcCount"></span>
+    </div>
+    <div class="flash" id="flashCard"><div class="flash-inner">
+      <div class="flash-face flash-front"><span class="tp" id="fcTopic"></span><span class="side">Question</span><div class="q" id="fcQ"></div><div class="tap">click to flip ↻</div></div>
+      <div class="flash-face flash-back"><span class="side">Answer</span><div class="a" id="fcA"></div></div>
+    </div></div>
+    <div class="fc-move"><button id="fcPrev">‹ Prev</button><button id="fcNext">Next ›</button></div>
+  </section>
+
+  <section class="panel" id="panel-mcq">
+    <div class="phead"><div class="eyebrow">Exam Practice</div><h2>Multiple Choice</h2>
+      <p>Exam-style questions with instant feedback and explanations. Pick an answer to lock it in.</p></div>
+    <div class="mcq-score">
+      <div class="pill"><b id="mcCorrect">0</b> correct · <span class="x" id="mcWrong">0</span> wrong · <span id="mcAns">0</span>/<span id="mcTot">0</span></div>
+      <div class="bar"><i id="mcBar"></i></div>
+    </div>
+    <div id="mcqList"></div>
+  </section>
+</main>
+
+<script>
+/* =================== DATA =================== */
+const LESSONS = [
+{ topic:"Explore vs Confirm", kicker:"Wagenmakers · the core distinction", title:"Exploratory vs <em>Confirmatory</em> Science",
+  svg:`<svg viewBox="0 0 680 460" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="cont" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(207,106,85,0.55)"/><stop offset="1" stop-color="rgba(79,158,111,0.55)"/></linearGradient></defs>
+  <text x="340" y="40" text-anchor="middle" fill="#9c7a2f" font-family="Cormorant Garamond,serif" font-size="24" font-weight="700">Every study sits on one continuum</text>
+  <rect x="50" y="70" width="580" height="34" rx="17" fill="url(#cont)" stroke="#b0863a"/>
+  <circle cx="120" cy="87" r="9" fill="#fffdf8" stroke="#cf6a55" stroke-width="2"/>
+  <text x="60" y="128" fill="#cf6a55" font-size="15" font-weight="700">EXPLORATORY</text>
+  <text x="60" y="146" fill="#7d735d" font-size="12">hypothesis found IN the data</text>
+  <text x="60" y="162" fill="#cf6a55" font-size="12" font-style="italic">→ "wonky" stats</text>
+  <text x="620" y="128" text-anchor="end" fill="#4f9e6f" font-size="15" font-weight="700">CONFIRMATORY</text>
+  <text x="620" y="146" text-anchor="end" fill="#7d735d" font-size="12">analysis plan fixed BEFORE data</text>
+  <text x="620" y="162" text-anchor="end" fill="#4f9e6f" font-size="12" font-style="italic">→ "sound" stats</text>
+  <rect x="120" y="196" width="440" height="48" rx="12" fill="rgba(176,134,58,0.12)" stroke="#b0863a" stroke-width="2"/>
+  <text x="340" y="225" text-anchor="middle" fill="#3b332a" font-family="Cormorant Garamond,serif" font-size="20" font-weight="700">The data may be used only ONCE</text>
+  <rect x="50" y="262" width="270" height="86" rx="12" fill="rgba(207,106,85,0.09)" stroke="#cf6a55"/>
+  <text x="66" y="287" fill="#cf6a55" font-size="13" font-weight="700">If you find the hypothesis in the data…</text>
+  <text x="66" y="310" fill="#6f6655" font-size="12.5">…you used the data once already, so</text>
+  <text x="66" y="328" fill="#6f6655" font-size="12.5">testing it on the SAME data is invalid</text>
+  <text x="66" y="343" fill="#7d735d" font-size="11.5">(neuroimaging calls this 'double dipping')</text>
+  <rect x="360" y="262" width="270" height="86" rx="12" fill="rgba(79,158,111,0.09)" stroke="#4f9e6f"/>
+  <text x="376" y="287" fill="#4f9e6f" font-size="13" font-weight="700">The two-stage fix</text>
+  <text x="376" y="310" fill="#6f6655" font-size="12.5">explore the even-numbered participants,</text>
+  <text x="376" y="328" fill="#6f6655" font-size="12.5">then CONFIRM on the odd-numbered</text>
+  <text x="376" y="343" fill="#7d735d" font-size="11.5">(like cross-validation; needs a fresh set)</text>
+  <text x="340" y="392" text-anchor="middle" fill="#7d735d" font-size="12.5">Exploration is fine — the deceit is presenting exploratory work AS confirmatory.</text>
+  </svg>`,
+  points:[
+    "Every study lies on a continuum from <b>exploratory</b> (hypothesis found in the data → 'wonky' stats) to <b>confirmatory</b> (analysis plan fixed before data → 'sound' stats).",
+    "The key statistical law: <b>the data may be used only once</b>. Using the data that suggested a hypothesis to also test it invalidates the p-value.",
+    "In neuroimaging this is called <b>double dipping</b>; it inflates Type-I error so p-values can no longer be trusted.",
+    "Exploration is <b>not</b> the problem — the deceit is analysing exploratory results <b>as if</b> they were confirmatory.",
+    "A neat fix: collect data, <b>explore</b> half (e.g. even-numbered participants), then <b>confirm</b> the favoured hypothesis on the other half."
+  ],
+  hook:"<span class='big'>You cannot find your starting hypothesis in your final results — it makes the stats go wonky.</span> Decide the analysis before you see the data, or label it 'exploratory'." },
+
+{ topic:"Biases", kicker:"Ioannidis · the headline numbers", title:"The Replication <em>Crisis</em>",
+  svg:`<svg viewBox="0 0 680 460" xmlns="http://www.w3.org/2000/svg">
+  <text x="340" y="40" text-anchor="middle" fill="#9c7a2f" font-family="Cormorant Garamond,serif" font-size="24" font-weight="700">Reproducibility Project: 100 psychology studies</text>
+  <line x1="120" y1="300" x2="560" y2="300" stroke="#7d735d" stroke-width="1.5"/>
+  <rect x="170" y="96" width="110" height="204" rx="6" fill="rgba(176,134,58,0.5)" stroke="#b0863a"/>
+  <text x="225" y="86" text-anchor="middle" fill="#3b332a" font-size="22" font-weight="700" font-family="Cormorant Garamond,serif">97%</text>
+  <text x="225" y="322" text-anchor="middle" fill="#6f6655" font-size="13">original studies</text>
+  <text x="225" y="340" text-anchor="middle" fill="#7d735d" font-size="11">significant</text>
+  <rect x="400" y="224" width="110" height="76" rx="6" fill="rgba(207,106,85,0.5)" stroke="#cf6a55"/>
+  <text x="455" y="214" text-anchor="middle" fill="#cf6a55" font-size="22" font-weight="700" font-family="Cormorant Garamond,serif">36%</text>
+  <text x="455" y="322" text-anchor="middle" fill="#6f6655" font-size="13">replications</text>
+  <text x="455" y="340" text-anchor="middle" fill="#7d735d" font-size="11">significant</text>
+  <rect x="60" y="360" width="280" height="76" rx="12" fill="rgba(176,134,58,0.08)" stroke="#b0863a"/>
+  <text x="76" y="384" fill="#9c7a2f" font-size="13" font-weight="700">Ioannidis (2005)</text>
+  <text x="76" y="406" fill="#6f6655" font-size="12.5">"Most published research findings are false."</text>
+  <text x="76" y="426" fill="#7d735d" font-size="11.5">Cancer/biomed replication &lt;50%, as low as 11%.</text>
+  <rect x="356" y="360" width="284" height="76" rx="12" fill="rgba(90,135,184,0.08)" stroke="#5a87b8"/>
+  <text x="372" y="384" fill="#5a87b8" font-size="13" font-weight="700">⚠ careful</text>
+  <text x="372" y="406" fill="#6f6655" font-size="12.5">A failed replication does NOT prove the</text>
+  <text x="372" y="426" fill="#6f6655" font-size="12.5">effect is absent (Type-II error / context).</text>
+  </svg>`,
+  points:[
+    "The <b>Reproducibility Project</b> replicated 100 top-journal psychology studies: only <b>36%</b> of replications were significant vs <b>97%</b> of the originals.",
+    "Ioannidis (2005) famously argued that <b>'most published research findings are false.'</b>",
+    "In cancer/biomedical research, replication rates are <b>below 50%</b> — in some estimates as low as <b>11%</b>.",
+    "Replications that don't replicate are 'worse than fairy tales': the reader doesn't even know the work is fictional.",
+    "But a failed replication does <b>not</b> prove the effect is absent — it could be a Type-II error or a genuine context difference."
+  ],
+  hook:"<span class='big'>97% → 36%.</span> When 97% of originals 'work' but only ~a third replicate, the literature is too good to be true." },
+
+{ topic:"Biases", kicker:"Wicherts · researchers are only human", title:"Confirmation &amp; Hindsight Bias",
+  svg:`<svg viewBox="0 0 680 460" xmlns="http://www.w3.org/2000/svg">
+  <text x="340" y="38" text-anchor="middle" fill="#9c7a2f" font-family="Cormorant Garamond,serif" font-size="23" font-weight="700">We seek to confirm, not to falsify</text>
+  <circle cx="120" cy="170" r="46" fill="rgba(176,134,58,0.10)" stroke="#b0863a" stroke-width="2"/>
+  <circle cx="104" cy="158" r="6" fill="#3b332a"/><path d="M104 188 q16 10 32 0" fill="none" stroke="#3b332a" stroke-width="2"/>
+  <text x="120" y="234" text-anchor="middle" fill="#6f6655" font-size="12">a human researcher</text>
+  <g font-size="13.5" fill="#3b332a">
+    <rect x="210" y="74" width="430" height="42" rx="9" fill="rgba(176,134,58,0.07)" stroke="#b0863a"/>
+    <text x="226" y="100"><tspan fill="#9c7a2f" font-weight="700">1.</tspan> interpret <tspan font-weight="700">ambiguous</tspan> info to fit prior beliefs</text>
+    <rect x="210" y="124" width="430" height="42" rx="9" fill="rgba(176,134,58,0.07)" stroke="#b0863a"/>
+    <text x="226" y="150"><tspan fill="#9c7a2f" font-weight="700">2.</tspan> <tspan font-weight="700">search</tspan> for confirming (not disconfirming) info</text>
+    <rect x="210" y="174" width="430" height="42" rx="9" fill="rgba(176,134,58,0.07)" stroke="#b0863a"/>
+    <text x="226" y="200"><tspan fill="#9c7a2f" font-weight="700">3.</tspan> <tspan font-weight="700">remember</tspan> supporting info more easily</text>
+  </g>
+  <g stroke="#b0863a" stroke-width="1.6"><line x1="168" y1="150" x2="208" y2="95"/><line x1="168" y1="165" x2="208" y2="145"/><line x1="168" y1="180" x2="208" y2="195"/></g>
+  <rect x="60" y="248" width="560" height="46" rx="11" fill="rgba(207,106,85,0.10)" stroke="#cf6a55"/>
+  <text x="340" y="276" text-anchor="middle" fill="#cf6a55" font-size="15" font-weight="700">Hindsight bias: "I knew it all along" (even when we did not)</text>
+  <rect x="60" y="306" width="560" height="50" rx="11" fill="rgba(90,135,184,0.08)" stroke="#5a87b8"/>
+  <text x="340" y="330" text-anchor="middle" fill="#5a87b8" font-size="13" font-weight="700">Don't confuse the two:</text>
+  <text x="340" y="348" text-anchor="middle" fill="#6f6655" font-size="12.5">confirmation BIAS drives fine-tuning · confirmatory RESEARCH prevents it (plan fixed first)</text>
+  <text x="340" y="392" text-anchor="middle" fill="#7d735d" font-size="12.5" font-style="italic">"You must not fool yourself — and you are the easiest person to fool." (Feynman)</text>
+  </svg>`,
+  points:[
+    "<b>Confirmation bias</b> operates in three ways: we interpret <b>ambiguous</b> info to fit our beliefs, <b>search</b> for confirming evidence, and <b>remember</b> supporting evidence more easily.",
+    "<b>Hindsight bias</b> = judging an event as more predictable after it happened ('I knew it all along') — it makes HARKed findings feel sensible.",
+    "These are why protective measures are needed: science is not exempt from the systematic imperfections of the human mind.",
+    "Don't confuse <b>confirmation bias</b> (drives researchers to fine-tune analyses) with <b>confirmatory research</b> (prevents it by fixing the plan in advance).",
+    "Wicherts' framing: <b>researchers are only human</b> — bias usually comes from motivated reasoning, not deliberate fraud."
+  ],
+  hook:"Feynman: <span class='big'>'you must not fool yourself — and you are the easiest person to fool.'</span> Confirmation bias = seek to confirm; hindsight bias = 'knew it all along'." },
+
+{ topic:"Reporting Biases", kicker:"Ioannidis · the file drawer", title:"Publication Bias &amp; the <em>File Drawer</em>",
+  svg:`<svg viewBox="0 0 680 460" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="a1" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#b0863a"/></marker></defs>
+  <text x="340" y="38" text-anchor="middle" fill="#9c7a2f" font-family="Cormorant Garamond,serif" font-size="23" font-weight="700">The literature is filtered by significance</text>
+  <text x="92" y="76" text-anchor="middle" fill="#6f6655" font-size="12">all studies run</text>
+  <g><circle cx="60" cy="110" r="9" fill="rgba(79,158,111,0.6)" stroke="#4f9e6f"/><circle cx="92" cy="98" r="9" fill="#e9dfca" stroke="#7d735d"/><circle cx="120" cy="120" r="9" fill="rgba(79,158,111,0.6)" stroke="#4f9e6f"/><circle cx="70" cy="142" r="9" fill="#e9dfca" stroke="#7d735d"/><circle cx="104" cy="150" r="9" fill="#e9dfca" stroke="#7d735d"/><circle cx="58" cy="176" r="9" fill="rgba(79,158,111,0.6)" stroke="#4f9e6f"/><circle cx="96" cy="182" r="9" fill="#e9dfca" stroke="#7d735d"/></g>
+  <polygon points="150,92 250,92 214,150 186,150" fill="rgba(176,134,58,0.12)" stroke="#b0863a"/>
+  <text x="200" y="124" text-anchor="middle" fill="#9c7a2f" font-size="12" font-weight="700">p &lt; .05 ?</text>
+  <line x1="250" y1="120" x2="300" y2="120" stroke="#b0863a" stroke-width="2.4" marker-end="url(#a1)"/>
+  <rect x="306" y="92" width="170" height="58" rx="10" fill="rgba(79,158,111,0.12)" stroke="#4f9e6f"/>
+  <text x="391" y="116" text-anchor="middle" fill="#4f9e6f" font-size="13" font-weight="700">PUBLISHED</text>
+  <text x="391" y="136" text-anchor="middle" fill="#6f6655" font-size="11.5">significant / positive</text>
+  <line x1="200" y1="152" x2="200" y2="210" stroke="#cf6a55" stroke-width="2.4" marker-end="url(#a1)"/>
+  <rect x="120" y="214" width="220" height="92" rx="8" fill="rgba(207,106,85,0.10)" stroke="#cf6a55"/>
+  <rect x="120" y="206" width="220" height="14" rx="4" fill="rgba(207,106,85,0.3)"/>
+  <text x="230" y="244" text-anchor="middle" fill="#cf6a55" font-size="13" font-weight="700">THE FILE DRAWER</text>
+  <text x="230" y="266" text-anchor="middle" fill="#6f6655" font-size="12">null / "negative" results</text>
+  <text x="230" y="285" text-anchor="middle" fill="#6f6655" font-size="12">never submitted or rejected</text>
+  <rect x="372" y="214" width="248" height="92" rx="12" fill="rgba(176,134,58,0.07)" stroke="#b0863a"/>
+  <text x="388" y="238" fill="#9c7a2f" font-size="13" font-weight="700">Consequence</text>
+  <text x="388" y="260" fill="#6f6655" font-size="12.5">the published record over-represents</text>
+  <text x="388" y="278" fill="#6f6655" font-size="12.5">positive results &amp; over-estimates effects</text>
+  <text x="388" y="296" fill="#7d735d" font-size="11.5">→ a picture 'too good to be true'</text>
+  <text x="340" y="356" text-anchor="middle" fill="#7d735d" font-size="12.5">Also accentuated by reviewers &amp; editors; some nulls appear only with delay ('time-lag bias').</text>
+  </svg>`,
+  points:[
+    "<b>Study publication bias</b> = studies are less likely to be published when results are <b>non-significant</b>.",
+    "Its classic name is the <b>file-drawer problem</b> (Rosenthal): null studies are never submitted and stay in the drawer.",
+    "It is accentuated by <b>peer reviewers and editors</b>, not just authors; nulls that do appear often appear later (<b>time-lag bias</b>).",
+    "Because selection is on <b>significance</b>, the published literature over-represents positive results and <b>over-estimates effect sizes</b>.",
+    "Net effect: a body of literature that is systematically 'too good to be true'."
+  ],
+  hook:"Imagine a drawer stuffed with the studies that 'didn't work'. The journals show you only the <span class='big'>winners</span> — so the average looks bigger than it is." },
+{ topic:"Reporting Biases", kicker:"Ioannidis · three levels filtered", title:"Selective Outcome &amp; Analysis Reporting",
+  svg:`<svg viewBox="0 0 680 460" xmlns="http://www.w3.org/2000/svg">
+  <text x="340" y="38" text-anchor="middle" fill="#9c7a2f" font-family="Cormorant Garamond,serif" font-size="23" font-weight="700">Bias filters at three different levels</text>
+  <g>
+    <rect x="40" y="64" width="600" height="78" rx="12" fill="rgba(176,134,58,0.06)" stroke="#b0863a"/>
+    <text x="58" y="90" fill="#3b332a" font-family="Cormorant Garamond,serif" font-size="18" font-weight="700">1 · Study publication bias</text>
+    <text x="58" y="113" fill="#6f6655" font-size="13">whole non-significant STUDIES are filtered out</text>
+    <text x="58" y="132" fill="#7d735d" font-size="11.5">= the file-drawer problem</text>
+    <text x="612" y="108" text-anchor="end" font-size="13" fill="#cf6a55" font-weight="700">level: the STUDY</text>
+    <rect x="40" y="154" width="600" height="78" rx="12" fill="rgba(176,134,58,0.06)" stroke="#b0863a"/>
+    <text x="58" y="180" fill="#3b332a" font-family="Cormorant Garamond,serif" font-size="18" font-weight="700">2 · Selective outcome reporting</text>
+    <text x="58" y="203" fill="#6f6655" font-size="13">many outcomes measured; non-significant ones go unreported</text>
+    <text x="58" y="222" fill="#7d735d" font-size="11.5">incl. relegating a primary outcome to 'secondary'</text>
+    <text x="612" y="198" text-anchor="end" font-size="13" fill="#cf6a55" font-weight="700">level: the OUTCOME</text>
+    <rect x="40" y="244" width="600" height="78" rx="12" fill="rgba(176,134,58,0.06)" stroke="#b0863a"/>
+    <text x="58" y="270" fill="#3b332a" font-family="Cormorant Garamond,serif" font-size="18" font-weight="700">3 · Selective analysis reporting</text>
+    <text x="58" y="293" fill="#6f6655" font-size="13">same data analysed several ways; the most impressive variant is reported</text>
+    <text x="58" y="312" fill="#7d735d" font-size="11.5">e.g. subgroup analyses, per-protocol vs intention-to-treat</text>
+    <text x="612" y="288" text-anchor="end" font-size="13" fill="#cf6a55" font-weight="700">level: the ANALYSIS</text>
+  </g>
+  <rect x="40" y="338" width="600" height="44" rx="11" fill="rgba(207,106,85,0.10)" stroke="#cf6a55"/>
+  <text x="340" y="366" text-anchor="middle" fill="#cf6a55" font-size="14" font-weight="700">Result: an excess of significant results &amp; over-estimated effects</text>
+  </svg>`,
+  points:[
+    "Reporting bias filters at three levels — remember them by <b>what gets filtered</b>.",
+    "<b>Study publication bias</b> filters whole non-significant <b>studies</b> (the file-drawer problem).",
+    "<b>Selective outcome reporting</b> filters non-significant <b>outcomes</b> within a study (e.g. demoting a pre-specified primary outcome to 'secondary').",
+    "<b>Selective analysis reporting</b> filters the least impressive <b>analyses</b> of the same data (subgroups, per-protocol vs intention-to-treat).",
+    "Together they produce an <b>excess of statistically significant results</b> and inflate effect sizes."
+  ],
+  hook:"Three filters, three levels: <span class='big'>STUDY → OUTCOME → ANALYSIS</span>. The drawer hides whole studies; selective reporting hides the boring bits inside the ones that survive." },
+
+{ topic:"Reporting Biases", kicker:"Ioannidis & Trikalinos", title:"The <em>Proteus</em> Phenomenon",
+  svg:`<svg viewBox="0 0 680 460" xmlns="http://www.w3.org/2000/svg">
+  <text x="340" y="38" text-anchor="middle" fill="#9c7a2f" font-family="Cormorant Garamond,serif" font-size="23" font-weight="700">Early effects swing between extremes</text>
+  <line x1="70" y1="240" x2="620" y2="240" stroke="#7d735d" stroke-width="1.4"/>
+  <text x="70" y="262" fill="#7d735d" font-size="11">study 1</text><text x="610" y="262" text-anchor="end" fill="#7d735d" font-size="11">later studies →</text>
+  <text x="52" y="100" fill="#7d735d" font-size="11">effect</text>
+  <polyline points="92,110 168,360 244,150 320,320 396,205 472,255 548,238 610,240" fill="none" stroke="#b0863a" stroke-width="2.5"/>
+  <circle cx="92" cy="110" r="6" fill="#cf6a55"/><text x="92" y="100" text-anchor="middle" fill="#cf6a55" font-size="10">extreme +</text>
+  <circle cx="168" cy="360" r="6" fill="#5a87b8"/><text x="168" y="382" text-anchor="middle" fill="#5a87b8" font-size="10">extreme −</text>
+  <circle cx="244" cy="150" r="5" fill="#cf6a55"/><circle cx="320" cy="320" r="5" fill="#5a87b8"/>
+  <circle cx="580" cy="238" r="6" fill="#4f9e6f"/><text x="586" y="226" fill="#4f9e6f" font-size="10">settles</text>
+  <rect x="60" y="300" width="250" height="86" rx="12" fill="rgba(176,134,58,0.07)" stroke="#b0863a"/>
+  <text x="76" y="324" fill="#9c7a2f" font-size="13" font-weight="700">Mechanism</text>
+  <text x="76" y="346" fill="#6f6655" font-size="12">a 'positive' result is published fast; then a</text>
+  <text x="76" y="363" fill="#6f6655" font-size="12">contradicting 'negative' is tantalising enough</text>
+  <text x="76" y="380" fill="#6f6655" font-size="12">to publish too → rapidly alternating extremes</text>
+  <rect x="330" y="300" width="290" height="86" rx="12" fill="rgba(90,135,184,0.08)" stroke="#5a87b8"/>
+  <text x="346" y="324" fill="#5a87b8" font-size="13" font-weight="700">vs file-drawer</text>
+  <text x="346" y="346" fill="#6f6655" font-size="12">File-drawer SUPPRESSES nulls (under-publishes).</text>
+  <text x="346" y="363" fill="#6f6655" font-size="12">Proteus OVER-publishes early extreme &amp;</text>
+  <text x="346" y="380" fill="#6f6655" font-size="12">contradictory results.</text>
+  </svg>`,
+  points:[
+    "Named after the shape-shifting sea-god Proteus: in a young literature the <b>earliest studies report the most extreme effects</b>.",
+    "A 'positive' result is published quickly; then a <b>contradicting 'negative'</b> is interesting enough to publish too — so estimates <b>oscillate</b> between extremes.",
+    "The net effect is <b>rapidly alternating extreme results</b> that only later settle toward the truth.",
+    "It is a <b>timing/publication</b> bias: novelty and contradiction get fast-tracked into print.",
+    "Contrast with the file-drawer: file-drawer <b>suppresses</b> nulls, whereas Proteus <b>over-publishes</b> early extremes."
+  ],
+  hook:"Proteus keeps changing shape: <span class='big'>extreme + then extreme −</span>, ping-ponging in print before settling. File-drawer hides; Proteus over-shares." },
+
+{ topic:"Reporting Biases", kicker:"Ioannidis · the detective tools", title:"Detecting Reporting Bias",
+  svg:`<svg viewBox="0 0 680 460" xmlns="http://www.w3.org/2000/svg">
+  <text x="340" y="34" text-anchor="middle" fill="#9c7a2f" font-family="Cormorant Garamond,serif" font-size="22" font-weight="700">How meta-researchers sniff out bias</text>
+  <rect x="40" y="54" width="300" height="170" rx="12" fill="rgba(176,134,58,0.05)" stroke="#b0863a"/>
+  <text x="190" y="78" text-anchor="middle" fill="#3b332a" font-size="14" font-weight="700">Funnel plot</text>
+  <line x1="80" y1="200" x2="80" y2="92" stroke="#7d735d"/><line x1="80" y1="200" x2="316" y2="200" stroke="#7d735d"/>
+  <text x="64" y="96" fill="#7d735d" font-size="9" transform="rotate(-90 64 150)">precision</text>
+  <line x1="198" y1="92" x2="120" y2="196" stroke="#b0863a" stroke-dasharray="4 4"/><line x1="198" y1="92" x2="300" y2="196" stroke="#b0863a" stroke-dasharray="4 4"/>
+  <g fill="rgba(79,158,111,0.6)" stroke="#4f9e6f"><circle cx="198" cy="104" r="4"/><circle cx="182" cy="128" r="4"/><circle cx="216" cy="132" r="4"/><circle cx="170" cy="158" r="4"/><circle cx="232" cy="160" r="4"/><circle cx="250" cy="186" r="4"/></g>
+  <g fill="rgba(207,106,85,0.35)" stroke="#cf6a55" stroke-dasharray="2 2"><circle cx="150" cy="186" r="4"/><circle cx="128" cy="178" r="4"/></g>
+  <text x="190" y="218" text-anchor="middle" fill="#7d735d" font-size="10.5">asymmetry (missing small null studies) = bias</text>
+  <rect x="356" y="54" width="284" height="80" rx="12" fill="rgba(176,134,58,0.05)" stroke="#b0863a"/>
+  <text x="372" y="78" fill="#3b332a" font-size="14" font-weight="700">Small-study effects</text>
+  <text x="372" y="100" fill="#6f6655" font-size="12.5">smaller studies show LARGER effects</text>
+  <text x="372" y="120" fill="#7d735d" font-size="11.5">(a fingerprint of selective publication)</text>
+  <rect x="356" y="144" width="284" height="80" rx="12" fill="rgba(176,134,58,0.05)" stroke="#b0863a"/>
+  <text x="372" y="168" fill="#3b332a" font-size="14" font-weight="700">Excess significance</text>
+  <text x="372" y="190" fill="#6f6655" font-size="12.5">more significant results than the studies'</text>
+  <text x="372" y="208" fill="#6f6655" font-size="12.5">POWER predicts (Ioannidis test)</text>
+  <rect x="40" y="240" width="600" height="74" rx="12" fill="rgba(79,158,111,0.07)" stroke="#4f9e6f"/>
+  <text x="56" y="264" fill="#4f9e6f" font-size="13" font-weight="700">Correction: trim-and-fill</text>
+  <text x="56" y="286" fill="#6f6655" font-size="12.5">imputes the 'missing' null studies to estimate a corrected effect size.</text>
+  <text x="56" y="304" fill="#7d735d" font-size="11.5">Use cautiously — these tests have low power when there are few studies.</text>
+  <text x="340" y="350" text-anchor="middle" fill="#7d735d" font-size="12">Easiest across MANY studies (a field); hardest for a single study unless the protocol was pre-registered.</text>
+  </svg>`,
+  points:[
+    "<b>Funnel plots:</b> plot effect size against precision; <b>asymmetry</b> (missing small, null studies) suggests reporting bias.",
+    "<b>Small-study effects:</b> if smaller studies show systematically <b>larger</b> effects, that is a fingerprint of selective publication.",
+    "<b>Excess significance (Ioannidis test):</b> compares the number of significant results to what the studies' <b>statistical power</b> predicts — too many = bias.",
+    "<b>Trim-and-fill</b> tries to correct by imputing the missing null studies — but it is weak and can give false reassurance.",
+    "Bias is easiest to detect across <b>many studies</b> (a whole field); for a single study you usually need a <b>pre-registered protocol</b> to compare against."
+  ],
+  hook:"Detective kit: a lopsided <span class='big'>funnel</span>, small studies with big effects, and <span class='big'>more 'significant' results than the power allows</span>. Trim-and-fill patches the hole — gently." },
+{ topic:"QRPs", kicker:"Wicherts · hypothesising after results", title:"HARKing",
+  svg:`<svg viewBox="0 0 680 460" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="a2" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#b0863a"/></marker></defs>
+  <text x="340" y="38" text-anchor="middle" fill="#9c7a2f" font-family="Cormorant Garamond,serif" font-size="23" font-weight="700">Hypothesising After the Results are Known</text>
+  <text x="340" y="60" text-anchor="middle" fill="#7d735d" font-size="12.5">draw the target AFTER you have fired the arrow</text>
+  <circle cx="250" cy="180" r="70" fill="none" stroke="#b0863a" stroke-width="2"/>
+  <circle cx="250" cy="180" r="46" fill="none" stroke="#b0863a" stroke-width="2"/>
+  <circle cx="250" cy="180" r="20" fill="rgba(207,106,85,0.18)" stroke="#cf6a55" stroke-width="2"/>
+  <circle cx="250" cy="180" r="6" fill="#cf6a55"/>
+  <line x1="60" y1="180" x2="244" y2="180" stroke="#b0863a" stroke-width="2.4" marker-end="url(#a2)"/>
+  <text x="150" y="170" text-anchor="middle" fill="#7d735d" font-size="11">the data land here…</text>
+  <text x="250" y="270" text-anchor="middle" fill="#cf6a55" font-size="12" font-weight="700">…then the 'prediction' is painted around them</text>
+  <rect x="40" y="300" width="290" height="86" rx="12" fill="rgba(176,134,58,0.07)" stroke="#b0863a"/>
+  <text x="56" y="324" fill="#9c7a2f" font-size="13" font-weight="700">Key facts</text>
+  <text x="56" y="346" fill="#6f6655" font-size="12.5">• ~30% of psychologists admit to it</text>
+  <text x="56" y="364" fill="#6f6655" font-size="12.5">• exploration selects random peaks → false +</text>
+  <text x="56" y="381" fill="#6f6655" font-size="12.5">• outcome switching = a special case of HARKing</text>
+  <rect x="346" y="300" width="294" height="86" rx="12" fill="rgba(90,135,184,0.08)" stroke="#5a87b8"/>
+  <text x="362" y="324" fill="#5a87b8" font-size="13" font-weight="700">HARKing vs p-hacking</text>
+  <text x="362" y="346" fill="#6f6655" font-size="12.5">HARKing: the HYPOTHESIS comes from the data.</text>
+  <text x="362" y="364" fill="#6f6655" font-size="12.5">p-hacking: the ANALYSIS choices come from</text>
+  <text x="362" y="381" fill="#6f6655" font-size="12.5">the data (for a given hypothesis).</text>
+  </svg>`,
+  points:[
+    "<b>HARKing</b> = Hypothesising After the Results are Known: presenting a post-hoc, data-driven hypothesis as if it were predicted in advance.",
+    "It is the 'Texas sharpshooter': <b>exploration selects random peaks</b>, so the 'confirmed' prediction is really just chance.",
+    "Around <b>30%</b> of surveyed psychologists admit to having done it.",
+    "<b>Outcome switching</b> in clinical trials (changing which outcome is 'primary' after seeing results) is a special case of HARKing — detectable by comparing to the pre-registration.",
+    "Distinguish from p-hacking: in <b>HARKing the hypothesis</b> is data-driven; in <b>p-hacking the analysis</b> choices are data-driven."
+  ],
+  hook:"<span class='big'>Fire the arrow, then paint the bullseye.</span> HARKing dresses up a lucky exploratory peak as an a-priori prediction." },
+
+{ topic:"QRPs", kicker:"Wicherts · researcher degrees of freedom", title:"<em>p</em>-hacking",
+  svg:`<svg viewBox="0 0 680 460" xmlns="http://www.w3.org/2000/svg">
+  <text x="340" y="38" text-anchor="middle" fill="#9c7a2f" font-family="Cormorant Garamond,serif" font-size="23" font-weight="700">Torture the data until they confess</text>
+  <text x="340" y="60" text-anchor="middle" fill="#7d735d" font-size="12.5">exploit 'researcher degrees of freedom' until p &lt; .05</text>
+  <rect x="60" y="80" width="180" height="40" rx="9" fill="rgba(176,134,58,0.10)" stroke="#b0863a"/><text x="150" y="105" text-anchor="middle" fill="#3b332a" font-size="13" font-weight="700">one data set</text>
+  <g font-size="11.5" fill="#6f6655">
+    <line x1="240" y1="100" x2="300" y2="80" stroke="#b0863a"/><line x1="240" y1="100" x2="300" y2="120" stroke="#b0863a"/><line x1="240" y1="100" x2="300" y2="160" stroke="#b0863a"/><line x1="240" y1="100" x2="300" y2="200" stroke="#b0863a"/>
+    <text x="306" y="84">drop 'outliers'… p=.21 ✗</text>
+    <text x="306" y="124">add a covariate… p=.09 ✗</text>
+    <text x="306" y="164">try a subgroup… p=.07 ✗</text>
+    <text x="306" y="204" fill="#4f9e6f" font-weight="700">one more test… p=.048 ✓ report this!</text>
+  </g>
+  <rect x="60" y="240" width="280" height="78" rx="12" fill="rgba(207,106,85,0.09)" stroke="#cf6a55"/>
+  <text x="76" y="264" fill="#cf6a55" font-size="13" font-weight="700">Why it is dangerous</text>
+  <text x="76" y="286" fill="#6f6655" font-size="12.5">inflates the false-positive rate FAR above 5%</text>
+  <text x="76" y="304" fill="#6f6655" font-size="12.5">→ a form of overfitting; poor replicability</text>
+  <rect x="356" y="240" width="284" height="78" rx="12" fill="rgba(90,135,184,0.08)" stroke="#5a87b8"/>
+  <text x="372" y="264" fill="#5a87b8" font-size="13" font-weight="700">The 'garden of forking paths'</text>
+  <text x="372" y="286" fill="#6f6655" font-size="12.5">even without trying many tests, data-dependent</text>
+  <text x="372" y="304" fill="#6f6655" font-size="12.5">choices count as implicit multiple comparisons</text>
+  <rect x="60" y="334" width="580" height="42" rx="11" fill="rgba(176,134,58,0.08)" stroke="#b0863a"/>
+  <text x="340" y="361" text-anchor="middle" fill="#3b332a" font-size="13"><tspan font-weight="700">HARKing</tspan> = data-driven hypothesis · <tspan font-weight="700">p-hacking</tspan> = data-driven analysis for a given hypothesis</text>
+  </svg>`,
+  points:[
+    "<b>p-hacking</b> (significance chasing) = exploiting <b>researcher degrees of freedom</b> — trying many analyses, exclusions, covariates, subgroups — until p &lt; .05.",
+    "It inflates the <b>false-positive rate far above the nominal 5%</b>; it is a form of overfitting and yields poorly-replicable results.",
+    "Even without running many tests, data-dependent choices create implicit multiple comparisons — the <b>'garden of forking paths'</b>.",
+    "Difference from HARKing: HARKing changes the <b>hypothesis</b>; p-hacking changes the <b>analysis</b> for a fixed hypothesis.",
+    "Like HARKing, it usually comes from motivated reasoning, not deliberate fraud — 'torture the data until they confess'."
+  ],
+  hook:"<span class='big'>Torture the data until they confess.</span> Try enough analyses and noise will eventually cross p&lt;.05 — that's p-hacking." },
+
+{ topic:"QRPs", kicker:"Wagenmakers · lecture 4", title:"Optional Stopping",
+  svg:`<svg viewBox="0 0 680 460" xmlns="http://www.w3.org/2000/svg">
+  <text x="340" y="38" text-anchor="middle" fill="#9c7a2f" font-family="Cormorant Garamond,serif" font-size="23" font-weight="700">Peeking at the data &amp; stopping when p &lt; .05</text>
+  <line x1="80" y1="300" x2="620" y2="300" stroke="#7d735d" stroke-width="1.4"/>
+  <text x="80" y="320" fill="#7d735d" font-size="11">participants tested →</text>
+  <text x="60" y="120" fill="#7d735d" font-size="11">p-value</text>
+  <line x1="80" y1="200" x2="620" y2="200" stroke="#cf6a55" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="624" y="204" fill="#cf6a55" font-size="11">.05</text>
+  <polyline points="90,150 150,235 210,180 270,250 330,205 390,260 450,198 510,235 560,205" fill="none" stroke="#b0863a" stroke-width="2.4"/>
+  <circle cx="270" cy="250" r="6" fill="#4f9e6f"/><text x="270" y="272" text-anchor="middle" fill="#4f9e6f" font-size="10">peek: below .05 → STOP!</text>
+  <text x="340" y="98" text-anchor="middle" fill="#6f6655" font-size="12.5">each extra peek is another chance for noise to dip under the line</text>
+  <rect x="60" y="330" width="280" height="56" rx="12" fill="rgba(207,106,85,0.09)" stroke="#cf6a55"/>
+  <text x="76" y="354" fill="#cf6a55" font-size="13" font-weight="700">Effect</text>
+  <text x="76" y="375" fill="#6f6655" font-size="12.5">Type-I error climbs far above 5% with each look</text>
+  <rect x="356" y="330" width="284" height="56" rx="12" fill="rgba(79,158,111,0.09)" stroke="#4f9e6f"/>
+  <text x="372" y="354" fill="#4f9e6f" font-size="13" font-weight="700">The Bayes-factor escape</text>
+  <text x="372" y="375" fill="#6f6655" font-size="12.5">a Bayes factor may be monitored as data accrue</text>
+  </svg>`,
+  points:[
+    "<b>Optional stopping</b> = repeatedly testing the data as they accumulate and <b>stopping the moment p &lt; .05</b>.",
+    "Each interim 'peek' is another opportunity for random noise to cross the threshold, so the <b>Type-I error rate climbs far above 5%</b>.",
+    "It is a <b>sampling-side</b> degree of freedom (when you stop), distinct from p-hacking (which analysis you run).",
+    "With p-values, the stopping rule matters: you must fix N (or a stopping rule) in advance.",
+    "A <b>Bayes factor</b> can be monitored as data come in without this penalty — Wagenmakers used it in the Bem ESP replication, so they didn't have to fix N ahead."
+  ],
+  hook:"Keep peeking and stop on a 'win': <span class='big'>every extra look is another dice roll</span> at crossing p&lt;.05. Fix N in advance, or use a Bayes factor." },
+
+{ topic:"Solutions", kicker:"Wagenmakers · the radical remedy", title:"Pre-registration",
+  svg:`<svg viewBox="0 0 680 460" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="a3" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#b0863a"/></marker></defs>
+  <text x="340" y="38" text-anchor="middle" fill="#9c7a2f" font-family="Cormorant Garamond,serif" font-size="23" font-weight="700">Commit to the plan before the data exist</text>
+  <rect x="40" y="68" width="150" height="70" rx="11" fill="rgba(79,158,111,0.10)" stroke="#4f9e6f"/>
+  <text x="115" y="94" text-anchor="middle" fill="#4f9e6f" font-size="13" font-weight="700">Pre-register</text>
+  <text x="115" y="112" text-anchor="middle" fill="#6f6655" font-size="10.5">hypotheses, design,</text><text x="115" y="126" text-anchor="middle" fill="#6f6655" font-size="10.5">analyses, sample size</text>
+  <text x="115" y="156" text-anchor="middle" fill="#7d735d" font-size="10">time-stamped · public (OSF)</text>
+  <line x1="190" y1="103" x2="232" y2="103" stroke="#b0863a" stroke-width="2.4" marker-end="url(#a3)"/>
+  <rect x="234" y="68" width="120" height="70" rx="11" fill="rgba(176,134,58,0.08)" stroke="#b0863a"/>
+  <text x="294" y="100" text-anchor="middle" fill="#3b332a" font-size="13" font-weight="700">collect data</text><text x="294" y="118" text-anchor="middle" fill="#6f6655" font-size="10.5">(no peeking)</text>
+  <line x1="354" y1="103" x2="396" y2="103" stroke="#b0863a" stroke-width="2.4" marker-end="url(#a3)"/>
+  <rect x="398" y="68" width="120" height="70" rx="11" fill="rgba(176,134,58,0.08)" stroke="#b0863a"/>
+  <text x="458" y="94" text-anchor="middle" fill="#3b332a" font-size="13" font-weight="700">run the</text><text x="458" y="112" text-anchor="middle" fill="#3b332a" font-size="13" font-weight="700">planned test</text>
+  <line x1="518" y1="103" x2="560" y2="103" stroke="#b0863a" stroke-width="2.4" marker-end="url(#a3)"/>
+  <rect x="562" y="68" width="86" height="70" rx="11" fill="rgba(79,158,111,0.10)" stroke="#4f9e6f"/>
+  <text x="605" y="100" text-anchor="middle" fill="#4f9e6f" font-size="12" font-weight="700">sound</text><text x="605" y="118" text-anchor="middle" fill="#4f9e6f" font-size="12" font-weight="700">stats ✓</text>
+  <rect x="40" y="166" width="608" height="92" rx="12" fill="rgba(176,134,58,0.06)" stroke="#b0863a"/>
+  <text x="56" y="190" fill="#9c7a2f" font-size="13" font-weight="700">Why it works (antidote to HARKing, p-hacking, optional stopping)</text>
+  <text x="56" y="214" fill="#6f6655" font-size="12.5">• it removes the effects of confirmation bias &amp; hindsight bias — you can't fine-tune to a result you haven't seen</text>
+  <text x="56" y="234" fill="#6f6655" font-size="12.5">• must be specific: outlier rules, exclusions, exact N — vague plans let bias re-enter</text>
+  <text x="56" y="252" fill="#6f6655" font-size="12.5">• you may still explore — but label it 'exploratory' and confirm it later in a fresh sample</text>
+  <rect x="40" y="278" width="608" height="50" rx="12" fill="rgba(90,135,184,0.08)" stroke="#5a87b8"/>
+  <text x="340" y="300" text-anchor="middle" fill="#5a87b8" font-size="13" font-weight="700">Only pre-specified analyses deserve the label 'confirmatory'.</text>
+  <text x="340" y="319" text-anchor="middle" fill="#6f6655" font-size="12">A pre-registration is time-stamped, public, and must not be changed afterwards.</text>
+  </svg>`,
+  points:[
+    "<b>Pre-registration</b> = publicly specifying hypotheses, design, analyses AND sample size <b>before</b> data collection, time-stamped and unchangeable.",
+    "It is the radical remedy Wagenmakers proposes: only pre-specified analyses deserve the label <b>'confirmatory'</b>; everything else is exploratory.",
+    "It directly removes the effects of <b>confirmation bias and hindsight bias</b> — you cannot fine-tune to a result you have not yet seen.",
+    "It must be <b>specific</b> (e.g. exact outlier rules, exclusions, N); a vague plan lets bias creep back in.",
+    "You may still explore a pre-registered dataset — but exploratory findings must be <b>labelled as such</b> and confirmed later in a fresh sample."
+  ],
+  hook:"Pre-registration is a <span class='big'>time-stamped promise</span>: state the analysis before the data exist, so you can't fool yourself afterwards." },
+
+{ topic:"Solutions", kicker:"Wicherts · review the plan, not the result", title:"Registered Reports &amp; Reporting Guidelines",
+  svg:`<svg viewBox="0 0 680 460" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="a4" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#b0863a"/></marker></defs>
+  <text x="340" y="38" text-anchor="middle" fill="#9c7a2f" font-family="Cormorant Garamond,serif" font-size="23" font-weight="700">Registered reports: review BEFORE the data</text>
+  <rect x="40" y="64" width="150" height="64" rx="11" fill="rgba(176,134,58,0.08)" stroke="#b0863a"/><text x="115" y="90" text-anchor="middle" fill="#3b332a" font-size="13" font-weight="700">Stage 1</text><text x="115" y="110" text-anchor="middle" fill="#6f6655" font-size="11">submit plan</text>
+  <line x1="190" y1="96" x2="232" y2="96" stroke="#b0863a" stroke-width="2.4" marker-end="url(#a4)"/>
+  <rect x="234" y="64" width="160" height="64" rx="11" fill="rgba(90,135,184,0.10)" stroke="#5a87b8"/><text x="314" y="90" text-anchor="middle" fill="#5a87b8" font-size="13" font-weight="700">peer review</text><text x="314" y="110" text-anchor="middle" fill="#6f6655" font-size="11">of hypotheses &amp; design</text>
+  <line x1="394" y1="96" x2="436" y2="96" stroke="#b0863a" stroke-width="2.4" marker-end="url(#a4)"/>
+  <rect x="438" y="64" width="200" height="64" rx="11" fill="rgba(79,158,111,0.12)" stroke="#4f9e6f"/><text x="538" y="90" text-anchor="middle" fill="#4f9e6f" font-size="13" font-weight="700">in-principle ACCEPT</text><text x="538" y="110" text-anchor="middle" fill="#6f6655" font-size="11">published regardless of result</text>
+  <text x="340" y="156" text-anchor="middle" fill="#6f6655" font-size="12.5">Focus shifts from the 'niceness of the results' to the a-priori quality of the study — so it also counters publication bias.</text>
+  <rect x="40" y="184" width="608" height="120" rx="12" fill="rgba(176,134,58,0.06)" stroke="#b0863a"/>
+  <text x="56" y="208" fill="#9c7a2f" font-size="14" font-weight="700">Reporting guidelines (disclosure checklists)</text>
+  <g font-size="13" fill="#3b332a"><text x="64" y="238"><tspan fill="#9c7a2f" font-weight="700">CONSORT</tspan> — randomized controlled trials</text><text x="64" y="266"><tspan fill="#9c7a2f" font-weight="700">STROBE</tspan> — observational studies</text><text x="64" y="294"><tspan fill="#9c7a2f" font-weight="700">ARRIVE</tspan> — animal research</text></g>
+  <text x="380" y="252" fill="#6f6655" font-size="12">They standardize what must be reported, so</text><text x="380" y="270" fill="#6f6655" font-size="12">reviewers can judge the risk of bias and the</text><text x="380" y="288" fill="#6f6655" font-size="12">validity of a study.</text>
+  <text x="340" y="340" text-anchor="middle" fill="#7d735d" font-size="12.5" font-style="italic">Better training (making bias a standard part of the curriculum) supports all of this.</text>
+  </svg>`,
+  points:[
+    "<b>Registered reports:</b> peer review happens on the <b>plan</b> (Stage 1), before data are collected.",
+    "If reviewers approve the hypotheses, design and analyses, the study gets <b>in-principle acceptance</b> — it will be published <b>regardless of whether results are positive</b>.",
+    "This shifts the focus from the 'niceness of the results' to the study's a-priori quality, so it <b>counters publication bias</b> as well as HARKing/p-hacking.",
+    "<b>Reporting guidelines / disclosure checklists</b> standardize what must be reported: <b>CONSORT</b> (RCTs), <b>STROBE</b> (observational), <b>ARRIVE</b> (animal studies).",
+    "<b>Improved training</b> — making bias a standard part of the curriculum — underpins all these fixes."
+  ],
+  hook:"Registered report = the journal says <span class='big'>'yes' before seeing the results</span>. CONSORT / STROBE / ARRIVE just force you to show your working." },
+
+{ topic:"Solutions", kicker:"Wicherts · transparency empowers scrutiny", title:"Transparency, Open Science &amp; Replication",
+  svg:`<svg viewBox="0 0 680 460" xmlns="http://www.w3.org/2000/svg">
+  <text x="340" y="38" text-anchor="middle" fill="#9c7a2f" font-family="Cormorant Garamond,serif" font-size="23" font-weight="700">Open it up so others can check</text>
+  <g>
+    <circle cx="130" cy="130" r="44" fill="rgba(79,158,111,0.10)" stroke="#4f9e6f" stroke-width="2"/><text x="130" y="126" text-anchor="middle" font-size="22">📂</text><text x="130" y="150" text-anchor="middle" fill="#4f9e6f" font-size="11" font-weight="700">open data</text>
+    <circle cx="270" cy="130" r="44" fill="rgba(79,158,111,0.10)" stroke="#4f9e6f" stroke-width="2"/><text x="270" y="126" text-anchor="middle" font-size="22">🧪</text><text x="270" y="150" text-anchor="middle" fill="#4f9e6f" font-size="11" font-weight="700">open materials</text>
+    <circle cx="410" cy="130" r="44" fill="rgba(79,158,111,0.10)" stroke="#4f9e6f" stroke-width="2"/><text x="410" y="126" text-anchor="middle" font-size="22">💻</text><text x="410" y="150" text-anchor="middle" fill="#4f9e6f" font-size="11" font-weight="700">code / syntax</text>
+    <circle cx="550" cy="130" r="44" fill="rgba(79,158,111,0.10)" stroke="#4f9e6f" stroke-width="2"/><text x="550" y="126" text-anchor="middle" font-size="22">🔁</text><text x="550" y="150" text-anchor="middle" fill="#4f9e6f" font-size="11" font-weight="700">replication</text>
+  </g>
+  <rect x="40" y="194" width="300" height="96" rx="12" fill="rgba(176,134,58,0.06)" stroke="#b0863a"/>
+  <text x="56" y="218" fill="#9c7a2f" font-size="13" font-weight="700">Transparency → scrutiny</text>
+  <text x="56" y="240" fill="#6f6655" font-size="12.5">sharing data &amp; materials (e.g. on the OSF,</text>
+  <text x="56" y="258" fill="#6f6655" font-size="12.5">Figshare, Dataverse) makes HARKing harder,</text>
+  <text x="56" y="276" fill="#6f6655" font-size="12.5">enables re-analysis &amp; post-publication review</text>
+  <rect x="356" y="194" width="292" height="96" rx="12" fill="rgba(90,135,184,0.08)" stroke="#5a87b8"/>
+  <text x="372" y="218" fill="#5a87b8" font-size="13" font-weight="700">Replication = the litmus test</text>
+  <text x="372" y="240" fill="#6f6655" font-size="12.5">direct replication checks if a finding survives</text>
+  <text x="372" y="258" fill="#6f6655" font-size="12.5">in a fresh sample — reproducibility vs</text>
+  <text x="372" y="276" fill="#6f6655" font-size="12.5">replicability are core scientific values</text>
+  <rect x="40" y="306" width="608" height="46" rx="11" fill="rgba(79,158,111,0.08)" stroke="#4f9e6f"/>
+  <text x="340" y="334" text-anchor="middle" fill="#4f9e6f" font-size="13" font-weight="700">Reproducibility = same data + same analysis → same result · Replicability = NEW data → same result</text>
+  </svg>`,
+  points:[
+    "<b>Transparency empowers scrutiny:</b> openly sharing data, materials and analysis code lets others re-analyse and catch errors or HARKing.",
+    "Repositories like the <b>Open Science Framework (OSF)</b>, Figshare and Dataverse make sharing easy; journals can reward it with <b>open-practice badges</b>.",
+    "<b>Post-publication peer review</b> + preprints + open access strengthen science's self-correcting mechanism.",
+    "<b>Replication</b> is the litmus test of a finding — it should be valued and funded far more than it currently is.",
+    "Keep the pair straight: <b>reproducibility</b> = same data + same analysis → same result; <b>replicability</b> = new data → same result."
+  ],
+  hook:"<span class='big'>Transparency → scrutiny → trust.</span> Share the data, materials and code; then let replication be the litmus test." },
+
+{ topic:"Solutions", kicker:"Ioannidis · change the incentives", title:"Incentives &amp; the Reform Workflow",
+  svg:`<svg viewBox="0 0 680 460" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="a5" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#b0863a"/></marker></defs>
+  <text x="340" y="36" text-anchor="middle" fill="#9c7a2f" font-family="Cormorant Garamond,serif" font-size="22" font-weight="700">A fix at every step of the workflow</text>
+  <g text-anchor="middle">
+    <rect x="30" y="64" width="140" height="44" rx="10" fill="rgba(176,134,58,0.10)" stroke="#b0863a"/><text x="100" y="91" fill="#3b332a" font-size="14" font-weight="700">Design</text>
+    <rect x="194" y="64" width="140" height="44" rx="10" fill="rgba(176,134,58,0.10)" stroke="#b0863a"/><text x="264" y="91" fill="#3b332a" font-size="14" font-weight="700">Conduct</text>
+    <rect x="358" y="64" width="140" height="44" rx="10" fill="rgba(176,134,58,0.10)" stroke="#b0863a"/><text x="428" y="91" fill="#3b332a" font-size="14" font-weight="700">Analyze</text>
+    <rect x="522" y="64" width="128" height="44" rx="10" fill="rgba(176,134,58,0.10)" stroke="#b0863a"/><text x="586" y="91" fill="#3b332a" font-size="14" font-weight="700">Report</text>
+  </g>
+  <g stroke="#b0863a" stroke-width="2" marker-end="url(#a5)"><line x1="170" y1="86" x2="192" y2="86"/><line x1="334" y1="86" x2="356" y2="86"/><line x1="498" y1="86" x2="520" y2="86"/></g>
+  <g font-size="11.5" fill="#4f9e6f" text-anchor="middle"><text x="100" y="134">register study</text><text x="100" y="150">registered reports</text><text x="264" y="134">specify analysis</text><text x="264" y="150">require disclosure</text><text x="428" y="134">open materials</text><text x="428" y="150">reward open practice</text><text x="586" y="134">open data</text><text x="586" y="150">replication</text></g>
+  <rect x="40" y="176" width="608" height="86" rx="12" fill="rgba(207,106,85,0.07)" stroke="#cf6a55"/>
+  <text x="56" y="200" fill="#cf6a55" font-size="13" font-weight="700">The root problem is incentives</text>
+  <text x="56" y="222" fill="#6f6655" font-size="12.5">academic survival rewards many novel, POSITIVE papers → researchers chase publishability over accuracy.</text>
+  <text x="56" y="242" fill="#6f6655" font-size="12.5">Good intentions are not enough; you must NUDGE the incentives that motivate behaviour.</text>
+  <text x="56" y="258" fill="#7d735d" font-size="11.5">Norms like disinterestedness &amp; transparency matter, but intentions alone don't decrease bias.</text>
+  <rect x="40" y="282" width="608" height="70" rx="12" fill="rgba(79,158,111,0.08)" stroke="#4f9e6f"/>
+  <text x="56" y="306" fill="#4f9e6f" font-size="13" font-weight="700">Different publication practices</text>
+  <text x="56" y="328" fill="#6f6655" font-size="12.5">• publish ALL relevant results (relevance set before results) — e.g. PLOS ONE drops 'novelty/importance'</text>
+  <text x="56" y="346" fill="#6f6655" font-size="12.5">• registered reports, badges, replication grants (e.g. NWO), preprints → reward rigour, not just positivity</text>
+  </svg>`,
+  points:[
+    "Map the fixes onto the workflow: <b>Design</b> (register study, registered reports) → <b>Conduct</b> (specify analysis, require disclosure) → <b>Analyze</b> (open materials, reward open practice) → <b>Report</b> (open data, replication).",
+    "The deep cause is <b>incentives</b>: academic survival rewards many <b>novel, positive</b> papers, so researchers chase publishability over accuracy.",
+    "<b>Good intentions are insufficient</b> — solutions must nudge the incentives that motivate and constrain behaviour (Ioannidis et al.).",
+    "<b>Different publication practices:</b> publish all relevant results (relevance judged <b>before</b> results), drop 'novelty' criteria (e.g. PLOS ONE), and use preprints.",
+    "Stakeholders (editors, institutions, funders, societies) must <b>reward responsible practices</b> — badges, registered reports, replication grants (e.g. the NWO programme)."
+  ],
+  hook:"Don't just ask researchers to be good — <span class='big'>change what gets rewarded</span>. Fix every step: Design → Conduct → Analyze → Report." },
+/*LESSONS-HERE*/
+];
+const FLASHCARDS = [
+{topic:"Explore vs Confirm", q:"Exploratory vs confirmatory research?", a:"<b>Exploratory</b> = the hypothesis is found IN the data (stats 'wonky'). <b>Confirmatory</b> = the analysis plan is fixed BEFORE the data (stats sound)."},
+{topic:"Explore vs Confirm", q:"State the core statistical law from Wagenmakers.", a:"<b>The data may be used only once.</b> Testing a hypothesis on the same data that suggested it invalidates the p-value."},
+{topic:"Explore vs Confirm", q:"What is 'double dipping'?", a:"Using the same data to both generate AND test a hypothesis (term from neuroimaging) — it inflates Type-I error so p-values can't be trusted."},
+{topic:"Explore vs Confirm", q:"Is exploratory research bad?", a:"No — exploration is essential. The problem is presenting exploratory work <b>as if</b> it were confirmatory."},
+{topic:"Explore vs Confirm", q:"A neat two-stage way to keep confirmatory testing valid?", a:"Explore one half of the data (e.g. even-numbered participants), then <b>confirm</b> the favoured hypothesis on the other half (like cross-validation)."},
+{topic:"Biases", q:"What did the Reproducibility Project find?", a:"Of 100 top psychology studies, only <b>36%</b> of replications were significant vs <b>97%</b> of the originals."},
+{topic:"Biases", q:"What did Ioannidis (2005) famously argue?", a:"That <b>'most published research findings are false.'</b>"},
+{topic:"Biases", q:"Does a failed replication prove the effect is absent?", a:"No — it could be a <b>Type-II error</b> or a genuine context difference (different participants, treatment, setting)."},
+{topic:"Biases", q:"Name the three ways confirmation bias operates.", a:"(1) interpret <b>ambiguous</b> info to fit prior beliefs; (2) <b>search</b> for confirming info; (3) <b>remember</b> supporting info more easily."},
+{topic:"Biases", q:"What is hindsight bias?", a:"Judging an event as more predictable after it happened — the 'I knew it all along' feeling (even when we didn't)."},
+{topic:"Biases", q:"Confirmation bias vs confirmatory research?", a:"Confirmation <b>bias</b> drives researchers to fine-tune analyses to the data; confirmatory <b>research</b> prevents this by fixing the plan in advance."},
+{topic:"Biases", q:"Wicherts' one-line diagnosis of all these problems?", a:"<b>Researchers are only human</b> — bias mostly comes from motivated reasoning, not deliberate fraud. (Feynman: 'you are the easiest person to fool'.)"},
+{topic:"Reporting Biases", q:"What is study publication bias / the file-drawer problem?", a:"Non-significant studies are less likely to be published and stay 'in the file drawer', so the literature over-represents positive results."},
+{topic:"Reporting Biases", q:"Three reporting biases by the level they filter?", a:"<b>Study</b> publication bias (whole studies) · <b>selective outcome</b> reporting (outcomes within a study) · <b>selective analysis</b> reporting (which analysis of the same data)."},
+{topic:"Reporting Biases", q:"Give an example of selective outcome reporting.", a:"Relegating a pre-specified <b>primary</b> outcome to 'secondary' because it was non-significant, and highlighting a significant secondary one instead."},
+{topic:"Reporting Biases", q:"What is the Proteus phenomenon?", a:"Early studies report the most <b>extreme</b> effects; a positive is published fast, then a contradicting negative — so estimates <b>oscillate</b> before settling."},
+{topic:"Reporting Biases", q:"Proteus vs file-drawer?", a:"File-drawer <b>suppresses</b> nulls (under-publishes); Proteus <b>over-publishes</b> early extreme &amp; contradictory results."},
+{topic:"Reporting Biases", q:"What does a funnel plot detect?", a:"Reporting bias — <b>asymmetry</b> (missing small, null studies) suggests selective publication."},
+{topic:"Reporting Biases", q:"What are 'small-study effects'?", a:"Smaller studies showing systematically LARGER effects — a fingerprint of publication/reporting bias."},
+{topic:"Reporting Biases", q:"What is the excess significance test (Ioannidis)?", a:"It checks whether there are MORE statistically significant results than the studies' <b>power</b> predicts; an excess signals bias."},
+{topic:"Reporting Biases", q:"What is trim-and-fill?", a:"A correction that imputes the 'missing' null studies to estimate a bias-corrected effect size — but it is weak, especially with few studies."},
+{topic:"QRPs", q:"What is HARKing?", a:"<b>H</b>ypothesising <b>A</b>fter the <b>R</b>esults are <b>K</b>nown — presenting a data-driven, post-hoc hypothesis as if it were predicted in advance."},
+{topic:"QRPs", q:"How common is HARKing?", a:"About <b>30%</b> of surveyed psychologists admit to it."},
+{topic:"QRPs", q:"What is outcome switching?", a:"Changing which outcome is called 'primary' after seeing the results — a special case of HARKing, detectable via the pre-registration."},
+{topic:"QRPs", q:"What is p-hacking?", a:"Exploiting <b>researcher degrees of freedom</b> (exclusions, covariates, subgroups, more tests) until p &lt; .05; it inflates false positives."},
+{topic:"QRPs", q:"HARKing vs p-hacking — the key difference?", a:"In <b>HARKing the hypothesis</b> is data-driven; in <b>p-hacking the analysis</b> choices are data-driven (for a fixed hypothesis)."},
+{topic:"QRPs", q:"What is the 'garden of forking paths'?", a:"Data-dependent analysis choices act as implicit multiple comparisons, inflating false positives even if you only run ONE test."},
+{topic:"QRPs", q:"What is optional stopping and why is it a problem?", a:"Peeking at data as they accrue and stopping when p&lt;.05. Each peek is another chance for noise to cross the line, so Type-I error climbs far above 5%."},
+{topic:"QRPs", q:"How can optional stopping be avoided?", a:"Fix the sample size (or stopping rule) in advance — or use a <b>Bayes factor</b>, which can be monitored as data accumulate."},
+{topic:"Solutions", q:"What is pre-registration?", a:"Publicly specifying hypotheses, design, analyses and sample size <b>before</b> data collection — time-stamped and unchangeable."},
+{topic:"Solutions", q:"Which biases does pre-registration counter?", a:"HARKing, p-hacking and optional stopping — it removes confirmation &amp; hindsight bias because you can't fine-tune to an unseen result."},
+{topic:"Solutions", q:"What is a registered report?", a:"A format where peer review is on the PLAN; if approved you get <b>in-principle acceptance</b> and the paper is published regardless of whether results are positive."},
+{topic:"Solutions", q:"Name three reporting guidelines and their domains.", a:"<b>CONSORT</b> (randomized trials), <b>STROBE</b> (observational studies), <b>ARRIVE</b> (animal research)."},
+{topic:"Solutions", q:"Reproducibility vs replicability?", a:"<b>Reproducibility</b> = same data + same analysis → same result. <b>Replicability</b> = NEW data → same result."},
+{topic:"Solutions", q:"Why is 'change the incentives' the deepest fix?", a:"Academic survival rewards many novel, positive papers, so researchers chase publishability over accuracy. Good intentions aren't enough — you must nudge incentives."},
+{topic:"Solutions", q:"What is one change to publication practice that fights publication bias?", a:"Publish ALL relevant results (relevance judged BEFORE results) — e.g. PLOS ONE dropping 'novelty/importance' criteria; registered reports; preprints; replication grants."},
+/*FLASH-HERE*/
+];
+const MCQS = [
+{q:"According to Wagenmakers et al., the key statistical law violated when exploratory work is sold as confirmatory is that:", o:["The sample must always exceed 30","The data may be used only once","P-values must be two-sided","Effect sizes must be reported"], c:1, e:"Using the same data to both suggest and test a hypothesis invalidates the p-value — the data may be used only once."},
+{q:"Analysing the same data that generated a hypothesis to also test it is known in neuroimaging as:", o:["Bootstrapping","Double dipping","Blinding","Triangulation"], c:1, e:"Double dipping inflates Type-I error, so p-values can no longer be trusted."},
+{q:"On the exploratory–confirmatory continuum, 'wonky' statistics sit at the:", o:["Confirmatory end (plan fixed first)","Exploratory end (hypothesis found in the data)","Replication end","Meta-analytic end"], c:1, e:"Exploratory work finds the hypothesis in the data, so the corresponding statistics are 'wonky'; confirmatory work fixes the plan first and the stats are 'sound'."},
+{q:"In the Reproducibility Project, roughly what fraction of replications were statistically significant?", o:["97%","75%","36%","11%"], c:2, e:"Only ~36% of replications were significant, versus 97% of the original studies."},
+{q:"A replication that fails to reach significance:", o:["Proves the original effect does not exist","Does NOT prove the effect is absent (could be Type-II error or context)","Means the original was fraudulent","Should never be published"], c:1, e:"A non-significant replication can reflect low power (Type-II error) or genuine differences in context, treatment, or participants."},
+{q:"Which is NOT one of the three ways confirmation bias operates?", o:["Interpreting ambiguous info to fit prior beliefs","Searching for confirming information","Pre-registering the analysis plan","Remembering supporting information more easily"], c:2, e:"Pre-registration is a remedy, not a form of confirmation bias. The three biased operations are biased interpretation, biased search, and biased memory."},
+{q:"The 'I knew it all along' feeling that makes HARKed findings seem sensible is:", o:["Hindsight bias","Publication bias","The Proteus phenomenon","Regression to the mean"], c:0, e:"Hindsight bias is judging an event as more predictable after it has occurred."},
+{q:"The 'file-drawer problem' refers to:", o:["Losing raw data files","Non-significant studies never being published","Mislabeling variables","Using the wrong statistical test"], c:1, e:"Study publication bias / the file-drawer problem: null studies are never submitted or are rejected, biasing the literature toward positive results."},
+{q:"Reporting only the significant ANALYSIS out of several run on the same data is:", o:["Selective analysis reporting","Study publication bias","Optional stopping","Random assignment"], c:0, e:"Selective analysis reporting filters which analysis of the same data is reported (e.g. subgroups, per-protocol vs intention-to-treat)."},
+{q:"The Proteus phenomenon is best described as:", o:["Nulls being permanently hidden","Early studies reporting extreme effects that rapidly alternate before settling","Effect sizes shrinking with larger samples only","Fabricating data outright"], c:1, e:"Positive results are published fast, then contradicting negatives are also published, so early estimates oscillate between extremes."},
+{q:"Asymmetry in a funnel plot most directly suggests:", o:["A large true effect","Reporting / publication bias (missing small null studies)","High statistical power","Random assignment failure"], c:1, e:"Funnel-plot asymmetry — missing small, non-significant studies — is a classic signal of reporting bias."},
+{q:"The 'excess significance' test asks whether:", o:["Effect sizes are too small","There are more significant results than the studies' power predicts","The sample is representative","The p-value is below .01"], c:1, e:"If the number of significant results exceeds what the summed power of the studies predicts, selective reporting is likely (the Ioannidis test)."},
+{q:"HARKing stands for:", o:["Hypothesising After the Results are Known","Highly Accurate Replication of Known data","Hierarchical Analysis of Random K-folds","Hypothesis-Adjusted Regression of Known effects"], c:0, e:"HARKing = presenting a post-hoc, data-driven hypothesis as if it were predicted in advance (~30% of psychologists admit to it)."},
+{q:"The key distinction between HARKing and p-hacking is that:", o:["HARKing is legal, p-hacking is fraud","HARKing makes the HYPOTHESIS data-driven; p-hacking makes the ANALYSIS data-driven","They are identical","HARKing only occurs in RCTs"], c:1, e:"In HARKing the hypothesis comes from the data; in p-hacking the analysis choices come from the data for a fixed hypothesis."},
+{q:"Optional stopping inflates the Type-I error rate because:", o:["The sample is too small","Each interim peek is another chance for noise to cross p < .05","It uses the wrong effect size","It requires random sampling"], c:1, e:"Repeatedly testing as data accrue and stopping on a significant result means many opportunities for a false positive."},
+{q:"Which technique is, by design, NOT distorted by optional stopping?", o:["A one-sided p-value","A Bayes factor monitored as data accumulate","A larger alpha level","A bigger funnel plot"], c:1, e:"A Bayes factor can be monitored as the data come in; Wagenmakers used it in the Bem ESP replication so N did not have to be fixed in advance."},
+{q:"Pre-registration primarily works by:", o:["Increasing the sample size automatically","Fixing hypotheses, design and analyses publicly BEFORE data collection","Hiding the data from reviewers","Allowing flexible outlier rules"], c:1, e:"Only pre-specified analyses deserve the label 'confirmatory'; pre-registration removes confirmation and hindsight bias by committing the plan in advance."},
+{q:"A 'registered report' differs from a normal paper because:", o:["It is never peer reviewed","Peer review of the plan happens BEFORE data, giving in-principle acceptance regardless of results","It can only report null results","It skips the methods section"], c:1, e:"Reviewers evaluate the hypotheses and design first; if approved, the study is published regardless of whether the results are positive — which also counters publication bias."},
+/*MCQ-HERE*/
+];
+
+/* =================== ENGINE =================== */
+const navBtns = document.querySelectorAll('.navbtn');
+function showPanel(name){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));
+  document.getElementById('panel-'+name).classList.add('show');
+  navBtns.forEach(b=>b.classList.toggle('active', b.dataset.panel===name));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+navBtns.forEach(b=>b.addEventListener('click',()=>showPanel(b.dataset.panel)));
+
+(function(){
+  const grid=document.getElementById('overviewGrid');
+  const order=["Explore vs Confirm","Biases","Reporting Biases","QRPs","Solutions"];
+  const byTopic={};
+  LESSONS.forEach((l,i)=>{(byTopic[l.topic]=byTopic[l.topic]||[]).push(i);});
+  order.forEach(tp=>{
+    if(!byTopic[tp]) return;
+    const t=document.createElement('div'); t.className='ov-section-title'; t.textContent=tp; grid.appendChild(t);
+    const g=document.createElement('div'); g.className='ov-grid';
+    byTopic[tp].forEach(i=>{
+      const l=LESSONS[i];
+      const c=document.createElement('div'); c.className='ov-card';
+      c.innerHTML='<div class="no">'+String(i+1).padStart(2,'0')+'</div><div class="tp">'+l.topic+'</div><h3>'+l.title.replace(/<[^>]+>/g,'')+'</h3><div class="go">Open lesson →</div>';
+      c.addEventListener('click',()=>{openLesson(i);showPanel('lessons');});
+      g.appendChild(c);
+    });
+    grid.appendChild(g);
+  });
+})();
+
+let curLesson=0;
+const sel=document.getElementById('lessonSelect');
+LESSONS.forEach((l,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(i+1)+'. '+l.title.replace(/<[^>]+>/g,'');sel.appendChild(o);});
+function openLesson(i){
+  curLesson=(i+LESSONS.length)%LESSONS.length;
+  const l=LESSONS[curLesson];
+  document.getElementById('lessonKicker').textContent=l.kicker||l.topic;
+  document.getElementById('lessonTitle').innerHTML=l.title;
+  document.getElementById('lessonDiagram').innerHTML=l.svg;
+  document.getElementById('lessonPoints').innerHTML=l.points.map(p=>'<li>'+p+'</li>').join('');
+  document.getElementById('lessonHook').innerHTML=l.hook;
+  document.getElementById('lessonCounter').textContent='Lesson '+(curLesson+1)+' / '+LESSONS.length;
+  sel.value=curLesson;
+}
+document.getElementById('prevLesson').addEventListener('click',()=>openLesson(curLesson-1));
+document.getElementById('nextLesson').addEventListener('click',()=>openLesson(curLesson+1));
+sel.addEventListener('change',()=>openLesson(+sel.value));
+if(LESSONS.length) openLesson(0);
+
+let fcFilter="All", fcDeck=[], fcPos=0;
+const fcTopics=["All",...Array.from(new Set(FLASHCARDS.map(f=>f.topic)))];
+(function(){
+  const fb=document.getElementById('fcFilters');
+  fcTopics.forEach(t=>{const c=document.createElement('button');c.className='chip'+(t==="All"?' active':'');c.textContent=t;
+    c.addEventListener('click',()=>{fcFilter=t;document.querySelectorAll('#fcFilters .chip').forEach(x=>x.classList.toggle('active',x.textContent===t));buildDeck();});fb.appendChild(c);});
+})();
+function buildDeck(){
+  fcDeck=FLASHCARDS.map((f,i)=>i).filter(i=>fcFilter==="All"||FLASHCARDS[i].topic===fcFilter);
+  fcPos=0; renderCard();
+}
+function renderCard(){
+  const card=document.getElementById('flashCard'); card.classList.remove('flip');
+  if(!fcDeck.length){document.getElementById('fcQ').textContent='No cards';document.getElementById('fcCount').textContent='';return;}
+  const f=FLASHCARDS[fcDeck[fcPos]];
+  document.getElementById('fcTopic').textContent=f.topic;
+  document.getElementById('fcQ').innerHTML=f.q;
+  document.getElementById('fcA').innerHTML=f.a;
+  document.getElementById('fcCount').textContent='Card '+(fcPos+1)+' / '+fcDeck.length;
+}
+document.getElementById('flashCard').addEventListener('click',()=>document.getElementById('flashCard').classList.toggle('flip'));
+document.getElementById('fcNext').addEventListener('click',()=>{if(fcDeck.length){fcPos=(fcPos+1)%fcDeck.length;renderCard();}});
+document.getElementById('fcPrev').addEventListener('click',()=>{if(fcDeck.length){fcPos=(fcPos-1+fcDeck.length)%fcDeck.length;renderCard();}});
+document.getElementById('fcShuffle').addEventListener('click',()=>{for(let i=fcDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcDeck[i],fcDeck[j]]=[fcDeck[j],fcDeck[i]];}fcPos=0;renderCard();});
+document.getElementById('fcReset').addEventListener('click',buildDeck);
+buildDeck();
+
+let mcA=0,mcC=0;
+(function(){
+  const list=document.getElementById('mcqList'); const L=["A","B","C","D"];
+  document.getElementById('mcTot').textContent=MCQS.length;
+  MCQS.forEach((m,i)=>{
+    const card=document.createElement('div'); card.className='mcq';
+    card.innerHTML='<div class="qh"><div class="qn">'+(i+1)+'</div><div class="qt">'+m.q+'</div></div>'+
+      '<div class="opts">'+m.o.map((t,j)=>'<button class="opt" data-j="'+j+'"><span class="lt">'+L[j]+'</span><span>'+t+'</span><span class="mk"></span></button>').join('')+'</div>'+
+      '<div class="expl" id="mex'+i+'"></div>';
+    const btns=card.querySelectorAll('.opt');
+    btns.forEach(b=>b.addEventListener('click',()=>{
+      if(card.dataset.done) return; card.dataset.done='1';
+      const ch=+b.dataset.j;
+      btns.forEach(x=>{const j=+x.dataset.j;x.classList.add('locked');
+        if(j===m.c){x.classList.add('correct');x.querySelector('.mk').textContent='✓';}
+        else if(j===ch){x.classList.add('wrong');x.querySelector('.mk').textContent='✗';}
+        else x.classList.add('dim');});
+      const right=ch===m.c, ex=document.getElementById('mex'+i);
+      ex.className='expl show '+(right?'r':'w');
+      ex.innerHTML='<span class="v">'+(right?'✓ Correct':'✗ Not quite')+'</span>'+(right?'':'Answer: <b>'+L[m.c]+'</b>. ')+m.e;
+      mcA++; if(right) mcC++;
+      document.getElementById('mcCorrect').textContent=mcC;
+      document.getElementById('mcWrong').textContent=mcA-mcC;
+      document.getElementById('mcAns').textContent=mcA;
+      document.getElementById('mcBar').style.width=(mcA/MCQS.length*100)+'%';
+    }));
+    list.appendChild(card);
+  });
+})();
+</script>
+</body>
+</html>
